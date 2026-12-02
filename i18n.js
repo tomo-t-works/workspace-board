@@ -301,6 +301,11 @@ const P=[
 [/^(貼り付けに失敗しました|画像の貼り付けに失敗しました|保存できません): ([\s\S]*)$/,(h,m)=>{const c=D[h]||[];return c.map(x=>`${x}: ${m}`)},true],
 [/^(アップロード失敗|通信エラー) \((\d+)\)$/,(h,n)=>(D[h]||[]).map(x=>`${x} (${n})`)],
 [/^読込 (\d+)$/,n=>[`Load ${n}`,`불러오기 ${n}`,`Chargement ${n}`,`读取 ${n}`,`Carga ${n}`]],
+[/^裏で送信中 (\d+)件（このページを閉じないでください）$/,n=>[`Uploading ${n} in the background (keep this page open)`,`백그라운드에서 ${n}건 전송 중(이 페이지를 닫지 마세요)`,`Envoi de ${n} élément(s) en arrière-plan (ne fermez pas cette page)`,`正在后台上传 ${n} 项（请勿关闭此页面）`,`Subiendo ${n} en segundo plano (no cierre esta página)`]],
+[/^「(.*)」を表示中…$/,n=>[`Showing “${n}”…`,`“${n}” 표시 중…`,`Affichage de « ${n} »…`,`正在显示“${n}”…`,`Mostrando «${n}»…`]],
+[/^(\d+)件の資料を追加しました（送信は裏で続けます）$/,n=>[`Added ${n} item(s) (upload continues in the background)`,`자료 ${n}건을 추가했습니다(전송은 백그라운드에서 계속됩니다)`,`${n} document(s) ajouté(s) (l’envoi continue en arrière-plan)`,`已添加 ${n} 项资料（上传在后台继续）`,`Se añadieron ${n} materiales (la subida continúa en segundo plano)`]],
+[/^「(.*)」を送信できませんでした: ([\s\S]*)$/,(n,m)=>[`Could not upload “${n}”: ${m}`,`“${n}”을(를) 전송하지 못했습니다: ${m}`,`Impossible d’envoyer « ${n} » : ${m}`,`无法上传“${n}”：${m}`,`No se pudo subir «${n}»: ${m}`]],
+[/^追加できませんでした: ([\s\S]*)$/,m=>[`Could not add: ${m}`,`추가하지 못했습니다: ${m}`,`Ajout impossible : ${m}`,`无法添加：${m}`,`No se pudo añadir: ${m}`]],
 ];
 let lang='ja';try{lang=localStorage.getItem(STORE)||(navigator.language||'ja').slice(0,2)}catch{}
 if(!LANGS.some(([code])=>code===lang))lang='ja';
