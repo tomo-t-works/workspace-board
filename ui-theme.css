@@ -1,0 +1,50 @@
+/* Unified interface theme. Document and drawing colors remain user-controlled. */
+:root{--green:#214b43;--accent:#b45b43;--paper:#fff;--ui-ink:#20332f;--ui-muted:#687873;--ui-line:#dbe4df;--ui-soft:#edf3f0;--ui-danger:#a43d38;--ui-shadow:0 10px 30px #20373112;font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN",system-ui,sans-serif;color:var(--ui-ink);background:#f3f6f4}
+button,input,select,textarea{font-family:inherit}
+button{transition:background-color .16s,border-color .16s,box-shadow .16s}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #458778;outline-offset:3px}
+button:disabled{cursor:default;opacity:.5}
+.gate,body.dashboard-mode{background-color:#f3f6f4;background-image:radial-gradient(#d9e2dd .8px,transparent .8px);background-size:24px 24px}
+#viewport{background-color:#f1f5f2;background-image:radial-gradient(#cedad3 .8px,transparent .8px)}
+.panel,#boardDashboard>header,.board-tile,.dashboard-loading,.dashboard-error,.dashboard-empty{background:#fff;border-color:var(--ui-line);box-shadow:var(--ui-shadow);border-radius:18px}
+.gate-panel{padding:36px;box-shadow:0 20px 64px #20373110}
+.gate-panel h1,#boardDashboard h1{font-size:26px;line-height:1.4;font-weight:700;letter-spacing:.02em;color:var(--ui-ink)}
+.dialog-panel h2{font-size:20px;letter-spacing:.02em;color:var(--ui-ink)}
+.app-mark,.dashboard-mark,.board-tile-icon{font-family:inherit;font-weight:700;border-radius:16px}
+.eyebrow{color:var(--ui-muted);font-size:10px;font-weight:600;letter-spacing:.18em}
+.role-help,.gate-panel>p:not(.error),#boardDashboard header p,.board-tile-detail small,.board-tile-detail time,.brand small,.status small{color:var(--ui-muted);line-height:1.7}
+.role-tabs{background:var(--ui-soft);border-radius:12px;gap:4px}
+.role-tabs button{border-radius:9px;font-size:14px;color:var(--ui-muted)}
+.role-tabs button.active{color:var(--green);background:#fff;box-shadow:0 2px 6px #2037310c}
+.panel input:not([type=color]),.panel textarea,.panel select{background:#fbfcfb;border:1px solid var(--ui-line);border-radius:10px;color:var(--ui-ink)}
+.primary,#createBoard,.fab{background:var(--green);color:#fff;border:1px solid var(--green);border-radius:10px;font-weight:700;letter-spacing:.02em;box-shadow:0 4px 12px #214b4320}
+.primary:hover,#createBoard:hover,.fab:hover{background:#183e36;border-color:#183e36}
+.secondary{background:var(--ui-soft);color:var(--ui-ink);border:1px solid var(--ui-line);border-radius:10px;font-weight:600}
+.secondary:hover{background:#e1ebe5}
+.topbar{background:#fffffffa;border-bottom-color:var(--ui-line);box-shadow:0 2px 12px #20373106}
+#boardTitle{font-weight:700;letter-spacing:.02em}
+.actions button{min-height:36px;border-radius:9px;color:var(--ui-ink);font-weight:600}
+.actions button:hover,.add-menu button:hover,.object-commands button:hover{background:var(--ui-soft)}
+.actions button.active{background:var(--green);color:#fff}
+.actions #shareBtn{background:var(--ui-soft);color:var(--green);font-weight:600}
+.actions select,.actions input[type=color],.text-format select,.shape-format select{border-color:var(--ui-line);border-radius:8px}
+.add-menu,.text-format,.shape-format,.pen-format,.object-commands{background:#fff;border-color:var(--ui-line);border-radius:12px;box-shadow:0 8px 28px #20373116}
+.add-menu button,.object-commands button,.shape-palette button{background:#fff;color:var(--ui-ink);border-color:var(--ui-line);border-radius:8px;font-weight:600}
+.object-commands .danger{color:var(--ui-danger);border-color:#ebcdcd;background:#fff8f7}
+.hint,#toast{background:#234e46ed;box-shadow:var(--ui-shadow)}
+#minimap{background:#ffffffdf;border-color:var(--ui-line);border-radius:10px}
+#miniView{border-color:var(--green);background:#234e4610}
+#miniItems i{background:#91aaa0}
+.board-tile:hover{border-color:#9eb9ac;box-shadow:0 12px 30px #20373110}
+.board-tile-detail b{font-size:18px;color:var(--ui-ink)}
+dialog{border-radius:18px}dialog::backdrop{background:#152d2866;backdrop-filter:blur(3px)}
+.dialog-actions button,.share-actions button{min-height:42px}
+.share-close{background:var(--ui-soft);color:var(--ui-ink)}
+.status>span{background:#4e9a75}
+.fab{width:auto;min-height:48px}
+@media(max-width:600px){.gate-panel{padding:28px 24px}.gate-panel h1,#boardDashboard h1{font-size:22px}}
+@media(prefers-reduced-motion:reduce){button,.board-tile{transition:none}.board-tile:hover{transform:none}}
+/* Board list title bar: a plain bar with the "Workspace Boards" wordmark (no symbol, readable in every language). */
+#boardDashboard>header .wordmark{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.28em;font-family:"Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;font-size:clamp(34px,5.6vw,62px);font-weight:800;line-height:1.02;letter-spacing:-.035em;color:var(--green)}
+#boardDashboard>header .wordmark-b{color:var(--accent)}
+@media(max-width:600px){#boardDashboard{padding-top:64px!important}#boardDashboard>header .wordmark{font-size:clamp(30px,10vw,44px);justify-content:center}}

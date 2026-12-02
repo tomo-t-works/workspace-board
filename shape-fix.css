@@ -1,0 +1,85 @@
+.type-shape .preview {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.type-shape .preview > svg {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.type-pdf .resize-handle[data-corner="tm"],
+.type-pdf .resize-handle[data-corner="ml"],
+.type-pdf .resize-handle[data-corner="mr"],
+.type-pdf .resize-handle[data-corner="bm"] {
+  display: none !important;
+}
+
+#viewport,
+#canvas,
+.card {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.card img,
+.card svg {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+.textbox-body.editing,
+.card h2.editing,
+.note-body.editing,
+.text-body.editing {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+/* Lines and arrowheads must extend past their mathematical bounding box.
+   Clipping here shears diagonal caps and cuts the triangular arrowhead. */
+.type-shape.line-shape,
+.type-shape.line-shape .preview,
+.type-shape.line-shape .preview > svg {
+  overflow: visible !important;
+}
+
+/* A line is selected through its stroke, never through a rectangular field. */
+.type-shape.line-shape {
+  pointer-events: none !important;
+  outline: none !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.type-shape.line-shape .preview,
+.type-shape.line-shape .endpoint-line-svg {
+  pointer-events: none !important;
+}
+.type-shape.line-shape .line-hit {
+  pointer-events: stroke !important;
+  cursor: pointer;
+}
+.type-shape.line-shape .line-visible {
+  pointer-events: none !important;
+}
+.type-shape.line-shape .line-endpoint {
+  pointer-events: auto !important;
+}
+.type-shape.line-shape .resize-handle,
+.type-shape.line-shape .rotate-handle {
+  display: none !important;
+}
+/* Exactly horizontal/vertical lines have a 0px box; keep their SVG at least 1px so it still paints. */
+.type-shape .preview > svg.endpoint-line-svg{min-width:1px!important;min-height:1px!important}
