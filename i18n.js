@@ -30,7 +30,7 @@ const D={
 '操作できませんでした':['The operation failed','작업을 수행할 수 없습니다','Opération impossible','无法执行操作','No se pudo realizar la operación'],
 '名称未設定':['Untitled','이름 없음','Sans titre','未命名','Sin título'],
 // gate
-'WORKSPACE CANVAS':['WORKSPACE CANVAS','WORKSPACE CANVAS','WORKSPACE CANVAS','WORKSPACE CANVAS','WORKSPACE CANVAS'],
+'WORKSPACE BOARD':['WORKSPACE BOARD','WORKSPACE BOARD','WORKSPACE BOARD','WORKSPACE BOARD','WORKSPACE BOARD'],
 '開き方を選んでください':['Choose how to open','여는 방법을 선택하세요','Choisissez le mode d’ouverture','请选择打开方式','Elija cómo abrir'],
 '閲覧者':['Viewer','열람자','Lecteur','查看者','Lector'],
 '管理者':['Admin','관리자','Administrateur','管理员','Administrador'],
