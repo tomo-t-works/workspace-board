@@ -77,6 +77,8 @@ const D={
 'クラウドに保存済み':['Saved to cloud','클라우드에 저장됨','Enregistré dans le cloud','已保存到云端','Guardado en la nube'],
 '端末に保存済み':['Saved on this device','이 기기에 저장됨','Enregistré sur l’appareil','已保存到本机','Guardado en el dispositivo'],
 'クラウド未同期':['Not synced to cloud','클라우드 미동기화','Non synchronisé','未同步到云端','Sin sincronizar'],
+'サーバーに保存済み':['Saved to server','서버에 저장됨','Enregistré sur le serveur','已保存到服务器','Guardado en el servidor'],
+'サーバー未同期':['Not synced to server','서버 미동기화','Non synchronisé','未同步到服务器','Sin sincronizar'],
 '保存できません':['Cannot save','저장할 수 없습니다','Enregistrement impossible','无法保存','No se puede guardar'],
 '更新':['Refresh','새로 고침','Actualiser','刷新','Actualizar'],
 'やり直す':['Redo','다시 실행','Rétablir','重做','Rehacer'],

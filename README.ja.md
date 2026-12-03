@@ -32,6 +32,7 @@ Workspace Board は、あの壁をブラウザの中に作ります。資料・�
 | 🧵 **点と点をつなぐ** | 付箋、線、矢印、丸、四角、手書きペン、リンクカード。 |
 | 📋 **何でも貼り付け** | Word・Excel・Googleドキュメントの表を書式ごと Ctrl+V。スクリーンショットも貼れます。 |
 | 🔍 **大きなボードも軽い** | 見ている部分だけを必要な細かさで読み込むので、古いタブレットやスマホでも動きます。 |
+| 🏠 **ローカルでもクラウドでも** | 自分のパソコンや職場のサーバーに保存（インターネット不要・資料が建物の外に出ない）も、クラウドに保存してどこからでも共有も選べます。 |
 | 👀 **閲覧者と管理者** | 見るだけの「閲覧者」と、編集できる「管理者」を分けられます。それぞれパスコードも付けられます。 |
 | ✏️ **編集は1人ずつ** | 誰かが編集している間はほかの人は編集できないので、上書き事故が起きません。 |
 | 📱 **どこでも開ける** | パソコン・タブレット・スマホ対応。ホーム画面に追加してアプリのようにも使えます。 |
@@ -78,9 +79,71 @@ Workspace Board は、あの壁をブラウザの中に作ります。資料・�
 
 ---
 
-## 自分で設置する
+## 2つの使い方
 
-画面は HTML / CSS / JavaScript だけで、ビルドは不要です。
+画面は HTML / CSS / JavaScript だけで、ビルドは不要です。ボードの保存場所を選べます。
+
+| | **ローカル型** | **クラウド型** |
+|---|---|---|
+| ボードとファイルの保存先 | 自分のパソコン・職場のサーバーのフォルダ | [Supabase](https://supabase.com/)（インターネット上） |
+| 準備 | スクリプトを1つ起動するだけ | Supabase と [Vercel](https://vercel.com/) の登録 |
+| 開ける人 | そのパソコン、または同じネットワークの人 | リンクを知っている人なら、どこからでも |
+| インターネット | 不要 | 必要 |
+| 向いている場面 | 建物の外に出せない資料（調査・法務・人事・医療・学校など） | 外部の人と共有したい、スマホや自宅から見たい |
+| 注意点 | パソコンを起動しておく必要がある。`data` フォルダのバックアップは自分で | 無料プランには容量の上限がある |
+
+どちらも画面と機能は同じです。
+
+---
+
+## ローカル型（Windows）
+
+**1. ダウンロード**
+
+このページの **Code → Download ZIP** を押し、好きな場所に展開します（例：`C:\WorkspaceBoard`）。
+
+**2. 起動**
+
+展開したフォルダで PowerShell を開き、次を実行します。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1
+```
+
+**3. ブラウザで** http://localhost:5173 **を開く**。これで使えます。
+
+ボードと追加したファイルは、アプリの隣にできる `data` フォルダに保存されます。バックアップはこのフォルダをコピーするだけです。使っている間は PowerShell の画面を閉じないでください。
+
+**同じネットワークのみんなで使う（任意）**
+
+`-Lan` を付けると、同じ Wi-Fi・社内LANのほかのパソコン・タブレット・スマホからも開けます。開くアドレス（例：`http://192.168.1.20:5173`）は起動した画面に表示されます。
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1 -Lan
+```
+
+初回だけ、ほかの端末からの接続を受け付ける許可が必要です。PowerShell を **管理者として実行** し、次を1回入力してください。
+
+```powershell
+netsh http add urlacl url=http://+:5173/ user=Everyone
+netsh advfirewall firewall add rule name="Workspace Board" dir=in action=allow protocol=TCP localport=5173
+```
+
+**オプション**
+
+| オプション | 意味 |
+|---|---|
+| `-Lan` | 同じネットワークのほかの端末からも開けるようにする |
+| `-Port 8080` | 使う番号を変える（標準は 5173） |
+| `-DataDir D:\Boards` | 保存先を変える（バックアップされる共有ドライブなど） |
+| `-MasterPassword <8文字以上>` | パスワードを忘れたボードを、一覧から解除・削除できるようにする |
+
+そのパソコンに Microsoft Office が入っていれば、Word・Excel・PowerPoint を Office で正確に変換して表示します（ない場合はブラウザ内で表示します）。
+
+---
+
+## クラウド型
+
 データの保存に [Supabase](https://supabase.com/)（無料プランで動きます）、公開に [Vercel](https://vercel.com/) を使います。
 
 ### 必要なもの
@@ -129,14 +192,7 @@ const CLOUD_KEY='<publishable key（公開用キー）>';
 このリポジトリを Vercel に読み込ませると、そのまま公開されます（[`vercel.json`](vercel.json) の設定を使います）。
 Supabase の無料プランは7日間使われないと一時停止するため、毎日1回アクセスする仕組み（[`api/keep-alive.js`](api/keep-alive.js)）も一緒に動きます。
 
-### 手元のパソコンで動かす（Windows・任意）
-
-[`tools/serve.ps1`](tools/serve.ps1) を実行すると、http://localhost:5173 でボードが開きます。
-Microsoft Office が入っていれば、Word・Excel・PowerPoint を Office で正確に変換して表示します（ない場合はブラウザ内で表示します）。
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\serve.ps1
-```
+設定したクラウドを手元のパソコンから試すときは、`tools\serve.ps1 -Cloud` で起動します。画面は手元から開き、ボードは Supabase に保存されます。
 
 ---
 
@@ -145,13 +201,14 @@ powershell -ExecutionPolicy Bypass -File tools\serve.ps1
 | ファイル | 役割 |
 |---|---|
 | `index.html` / `app.js` / `styles.css` / `ui-theme.css` / `shape-fix.css` | 画面とボードの動き |
-| `cloud.js` | Supabase との通信 |
+| `cloud.js` / `mode.js` | Supabase との通信（ローカル型では手元サーバーとの通信） |
 | `media-previews.mjs` | 画像・PDF・Office ファイルの表示用画像づくり |
 | `i18n.js` | 6言語の切り替え |
 | `sw.js` / `manifest.webmanifest` | アプリとして使うための設定 |
 | `api/` | Vercel のサーバー処理（リンクのプレビュー、Supabase の一時停止防止） |
 | `supabase/` | Supabase のサーバー処理とデータベースの定義 |
-| `tools/` | 手元のパソコンで動かすためのスクリプト（Windows） |
+| `tools/` | ローカル型のサーバー（Windows・`serve.ps1`）と Office 変換 |
+| `data/` | ローカル型で作られる、ボードとファイルの保存先（リポジトリには含まれません） |
 | `docs/` | 画面写真とサンプルの事件資料 |
 
 ---

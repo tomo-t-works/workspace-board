@@ -32,6 +32,7 @@ Workspace Board puts that wall in your browser. Pin your documents, photos and n
 | 🧵 **Connect the dots** | Sticky notes, lines, arrows, circles, boxes, a drawing pen and link cards. |
 | 📋 **Paste anything** | Paste tables from Word, Excel or Google Docs with their formatting (Ctrl+V). Screenshots too. |
 | 🔍 **Huge boards stay light** | Only the part you are looking at is loaded, at the detail needed, so older tablets and phones keep up. |
+| 🏠 **Local or cloud** | Keep boards on your own PC or office server (no internet, nothing leaves the building), or in the cloud to share anywhere. |
 | 👀 **Viewers and editors** | Separate view-only "viewers" from "admins" who edit. Either can be protected with a passcode. |
 | ✏️ **One editor at a time** | While someone is editing, others cannot, so nobody overwrites anybody. |
 | 📱 **Works everywhere** | PC, tablet and phone. Install it to the home screen like an app. |
@@ -78,9 +79,71 @@ Without passcodes, one button lets you in.
 
 ---
 
-## Host it yourself
+## Two ways to run it
 
-Plain HTML / CSS / JavaScript, no build step.
+The app is plain HTML / CSS / JavaScript with no build step. Choose where your boards live:
+
+| | **Local mode** | **Cloud mode** |
+|---|---|---|
+| Boards and files are kept | in a folder on your own PC or office server | in [Supabase](https://supabase.com/) (internet) |
+| Setup | run one script | Supabase + [Vercel](https://vercel.com/) accounts |
+| Who can open it | this PC, or everyone on the same network | anyone with the link, from anywhere |
+| Internet | not needed | needed |
+| Best for | confidential material that must not leave the building (investigations, legal, HR, medical, schools) | sharing with people outside, on phones, from home |
+| Keep in mind | the PC must be on; back up the `data` folder yourself | the free plan has storage limits |
+
+Both modes use the same screens and features.
+
+---
+
+## Local mode (Windows)
+
+**1. Download**
+
+On this page press **Code → Download ZIP**, and unzip it anywhere (for example `C:\WorkspaceBoard`).
+
+**2. Start**
+
+Open the folder, then in PowerShell run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1
+```
+
+**3. Open** http://localhost:5173 in your browser. That's it.
+
+Boards and uploaded files are saved in the `data` folder next to the app. To back up, copy that folder. Keep the PowerShell window open while you use the board.
+
+**Share it on your network (optional)**
+
+Add `-Lan` so other PCs, tablets and phones on the same Wi-Fi / LAN can open it. The window shows the address to use, such as `http://192.168.1.20:5173`.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\serve.ps1 -Lan
+```
+
+The first time, Windows needs permission to accept connections. Run PowerShell **as administrator** once and enter:
+
+```powershell
+netsh http add urlacl url=http://+:5173/ user=Everyone
+netsh advfirewall firewall add rule name="Workspace Board" dir=in action=allow protocol=TCP localport=5173
+```
+
+**Options**
+
+| Option | Meaning |
+|---|---|
+| `-Lan` | Open it to other devices on your network |
+| `-Port 8080` | Use another port (default 5173) |
+| `-DataDir D:\Boards` | Keep boards in another folder, such as a shared drive that is backed up |
+| `-MasterPassword <8+ characters>` | Lets the board list unlock or delete a board whose admin password was forgotten |
+
+If Microsoft Office is installed on that PC, Word, Excel and PowerPoint files are converted with Office for an exact layout. Otherwise they are drawn in the browser.
+
+---
+
+## Cloud mode
+
 Data is stored in [Supabase](https://supabase.com/) (the free plan works) and the site is served by [Vercel](https://vercel.com/).
 
 ### You need
@@ -129,14 +192,7 @@ const CLOUD_KEY='<publishable key>';
 Import this repository in Vercel. [`vercel.json`](vercel.json) is used as is.
 Supabase pauses free projects after 7 idle days, so a daily request ([`api/keep-alive.js`](api/keep-alive.js)) keeps yours awake.
 
-### Run it on your own PC (Windows, optional)
-
-Run [`tools/serve.ps1`](tools/serve.ps1) and open http://localhost:5173.
-If Microsoft Office is installed, Word, Excel and PowerPoint files are converted with Office for an exact layout. Otherwise they are drawn in the browser.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File tools\serve.ps1
-```
+To try your cloud setup from your own PC, run `tools\serve.ps1 -Cloud`: it serves the app locally but keeps boards in Supabase.
 
 ---
 
@@ -145,13 +201,14 @@ powershell -ExecutionPolicy Bypass -File tools\serve.ps1
 | File | Purpose |
 |---|---|
 | `index.html` / `app.js` / `styles.css` / `ui-theme.css` / `shape-fix.css` | Interface and board behavior |
-| `cloud.js` | Talking to Supabase |
+| `cloud.js` / `mode.js` | Talking to Supabase, or to the local server in local mode |
 | `media-previews.mjs` | Preview images for images, PDF and Office files |
 | `i18n.js` | Six interface languages |
 | `sw.js` / `manifest.webmanifest` | Installing as an app |
 | `api/` | Vercel functions (link previews, keeping Supabase awake) |
 | `supabase/` | Supabase functions and database definition |
-| `tools/` | Running it on your own PC (Windows) |
+| `tools/` | The local-mode server for Windows (`serve.ps1`) and Office conversion |
+| `data/` | Created in local mode: your boards and files (not part of the repository) |
 | `docs/` | Screenshots and the sample case |
 
 ---
